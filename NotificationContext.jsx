@@ -1,0 +1,50 @@
+import { createContext, useContext, useState } from 'react';
+
+const NotificationContext = createContext();
+
+export const useNotification = () => {
+  const context = useContext(NotificationContext);
+  if (!context) {
+    throw new Error('useNotification must be used within NotificationProvider');
+  }
+  return context;
+};
+
+export const NotificationProvider = ({ children }) => {
+  const [notifications, setNotifications] = useState([]);
+
+  const showNotification = (message, type = 'info', duration = 5000) => {
+    const id = Date.now();
+    const notification = { id, message, type };
+    
+    setNotifications(prev => [...prev, notification]);
+    
+    setTimeout(() => {
+      removeNotification(id);
+    }, duration);
+  };
+
+  const removeNotification = (id) => {
+    setNotifications(prev => prev.filter(n => n.id !== id));
+  };
+
+  return (
+    <NotificationContext.Provider value={{ showNotification, removeNotification }}>
+      {children}
+      <div className="notification-container">
+        {notifications.map(notification => (
+          <div
+            key={notification.id}
+            className={`notification notification-${notification.type}`}
+            onClick={() => removeNotification(notification.id)}
+          >
+            <span>{notification.message}</span>
+            <button className="notification-close">&times;</button>
+          </div>
+        ))}
+      </div>
+    </NotificationContext.Provider>
+  );
+};
+
+export default NotificationContext;

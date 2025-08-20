@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Rosellea - Luxury women's fashion and timeless elegance. Discover our curated collection of premium clothing and accessories." />
+  <meta name="theme-color" content="#D8A39D" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Rosellea - Luxury Women's Fashion</title>
+  
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Rosellea" />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  
+
+  <script type="module" crossorigin src="/assets/index-yVSB6QgD.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/vendor-DomL0yj5.js">
+  <link rel="modulepreload" crossorigin href="/assets/router-BCxCkPbr.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-5__9nqia.css">
+</head>
+<body>
+  <div id="root"></div>
+  <script>
+    // Lazy load AOS
+    const loadAOS = () => {
+      const script = document.createElement('script');
+      script.src = 'https://unpkg.com/aos@2.3.1/dist/aos.js';
+      script.onload = () => {
+        if (window.AOS) {
+          AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true,
+            offset: 100
+          });
+        }
+      };
+      document.head.appendChild(script);
+    };
+    
+    // Load AOS after page load
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', loadAOS);
+    } else {
+      loadAOS();
+    }
+    
+    // Register Service Worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then(registration => {
+            console.log('SW registered: ', registration);
+          })
+          .catch(registrationError => {
+            console.log('SW registration failed: ', registrationError);
+          });
+      });
+    }
+  </script>
+</body>
+</html>
